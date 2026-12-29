@@ -13,6 +13,7 @@ My work for the **British Airways Data Science virtual experience** on Forage. I
 ├── BA_Task2_Customer_Booking_Model_Simple.ipynb                 # Task 2 analysis and models
 ├── customer_booking.csv                                         # Task 2 data (50,000 booking attempts)
 ├── BA_Task2_Presentation.pptx                                   # Task 2 summary slides
+├── images/                                                      # Charts from the Task 2 notebook (used in this README)
 └── README.md
 ```
 
@@ -55,6 +56,48 @@ My work for the **British Airways Data Science virtual experience** on Forage. I
 - The top 20% of customers by Random Forest score contain about **50%** of all real bookers (random picking would give 20%).
 - **Booking origin country** and **route** are the strongest drivers. For example, Malaysia converts at about 35%, but Australia and New Zealand at only about 5%.
 - Accuracy is not the main metric. Always predicting "no booking" is already about 85% accurate, so I use ROC-AUC, precision and recall.
+
+## Visualisations (Task 2)
+
+All charts come from `BA_Task2_Customer_Booking_Model_Simple.ipynb`.
+
+### 1. Only about 15% of customers complete a booking
+
+The data is imbalanced, which is why accuracy alone would be misleading.
+
+![Booking completion balance](images/01_booking_completion_balance.png)
+
+### 2. Correlation between the number columns
+
+No single number column is strongly linked to `booking_complete` (the strongest is `flight_duration` at -0.11). The text columns, such as booking origin and route, matter more.
+
+![Correlation heatmap](images/02_correlation_heatmap.png)
+
+### 3. Booking rate by customer group
+
+Short trips, customers who ask for extras and web (not mobile) bookings convert best. The red dashed line is the overall 15% rate.
+
+![Booking rate by group](images/03_booking_rate_by_group.png)
+
+### 4. Booking rate by origin country
+
+Customers from Malaysia, Singapore and Indonesia book far more often than customers from Australia and New Zealand (about 5%).
+
+![Booking rate by origin country](images/04_booking_rate_by_origin.png)
+
+### 5. Confusion matrices (test set)
+
+Logistic Regression finds more of the real bookers but makes more wrong alarms. Random Forest is more selective.
+
+| Logistic Regression | Random Forest |
+|---|---|
+| ![Logistic Regression confusion matrix](images/05_confusion_matrix_logistic_regression.png) | ![Random Forest confusion matrix](images/06_confusion_matrix_random_forest.png) |
+
+### 6. Which features matter most?
+
+Booking origin and route are by far the most important. The other columns add little.
+
+![Feature importance](images/07_feature_importance.png)
 
 ## How to run the notebook
 
